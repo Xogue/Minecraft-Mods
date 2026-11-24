@@ -1,0 +1,7 @@
+# Ignore generated modernization telemetry; retain the hook entry points.
+**/*
+!.gitignore
+!hooks/
+!hooks/scripts/
+!hooks/scripts/recordToolUse.ps1
+!hooks/scripts/recordToolUse.sh

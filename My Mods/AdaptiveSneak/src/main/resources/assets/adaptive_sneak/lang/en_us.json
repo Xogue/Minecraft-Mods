@@ -1,0 +1,8 @@
+{
+  "key.adaptive_sneak.configure_indicator": "Show / Hide / Move Sneak Indicator",
+  "screen.adaptive_sneak.indicator.title": "Sneak Indicator: Show / Hide / Move",
+  "screen.adaptive_sneak.indicator.help": "Left-drag the icon to move. Esc to finish.",
+  "screen.adaptive_sneak.indicator.visibility_help": "Middle-click the icon to show or hide it.",
+  "screen.adaptive_sneak.indicator.shown": "HUD indicator: Shown",
+  "screen.adaptive_sneak.indicator.hidden": "HUD indicator: Hidden (preview only)"
+}

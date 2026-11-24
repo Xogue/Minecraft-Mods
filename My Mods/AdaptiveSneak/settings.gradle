@@ -1,0 +1,27 @@
+pluginManagement {
+    def sharedVersions = new Properties()
+    def sharedVersionsFile = new File(settingsDir, '../../Shared/minecraft-toolchain.properties')
+    if (!sharedVersionsFile.isFile()) {
+        throw new GradleException(
+            'Shared Minecraft toolchain is missing. See SHARED-MINECRAFT-TOOLCHAIN.md.'
+        )
+    }
+    sharedVersionsFile.withInputStream { stream ->
+        sharedVersions.load(stream)
+    }
+    sharedVersions.each { key, value ->
+        settings.ext.set(key.toString(), value.toString())
+    }
+    gradle.beforeProject { project ->
+        sharedVersions.each { key, value ->
+            project.ext.set(key.toString(), value.toString())
+        }
+    }
+
+    repositories {
+        maven { url = 'https://maven.fabricmc.net/' }
+        gradlePluginPortal()
+    }
+}
+
+rootProject.name = 'AdaptiveSneak'
