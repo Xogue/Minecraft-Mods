@@ -6,6 +6,15 @@ plugins {
 version = project.mod_version
 group = project.maven_group
 
+repositories {
+    maven {
+        url = 'https://api.modrinth.com/maven'
+        content {
+            includeGroup 'maven.modrinth'
+        }
+    }
+}
+
 base {
     archivesName = project.archives_base_name
 }
@@ -14,6 +23,25 @@ dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    // Compile against Controlify's API without bundling or requiring it at runtime.
+    compileOnly 'maven.modrinth:controlify:fo76vL20'
+}
+
+sourceSets {
+    gestureTest {
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
+}
+
+tasks.register('gestureRegressionTest', JavaExec) {
+    dependsOn tasks.named('gestureTestClasses')
+    classpath = sourceSets.gestureTest.runtimeClasspath
+    mainClass = 'com.xogue.adaptivesneak.input.SneakGestureRegression'
+}
+
+tasks.named('check') {
+    dependsOn tasks.named('gestureRegressionTest')
 }
 
 processResources {

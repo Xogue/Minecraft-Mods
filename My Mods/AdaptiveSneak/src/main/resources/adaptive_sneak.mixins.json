@@ -3,7 +3,9 @@
   "package": "com.xogue.adaptivesneak.mixin",
   "compatibilityLevel": "JAVA_25",
   "client": [
-    "KeyboardHandlerMixin"
+    "KeyMappingAccessor",
+    "KeyboardHandlerMixin",
+    "ControlifyMovementMixin"
   ],
   "injectors": {
     "defaultRequire": 1

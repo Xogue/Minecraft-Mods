@@ -1,8 +1,19 @@
 {
-  "key.adaptive_sneak.configure_indicator": "Show / Hide / Move Sneak Indicator",
-  "screen.adaptive_sneak.indicator.title": "Sneak Indicator: Show / Hide / Move",
-  "screen.adaptive_sneak.indicator.help": "Left-drag the icon to move. Esc to finish.",
-  "screen.adaptive_sneak.indicator.visibility_help": "Middle-click the icon to show or hide it.",
-  "screen.adaptive_sneak.indicator.shown": "HUD indicator: Shown",
-  "screen.adaptive_sneak.indicator.hidden": "HUD indicator: Hidden (preview only)"
+  "key.adaptive_sneak.configure_indicator": "Adaptive Sneak Settings",
+  "screen.adaptive_sneak.indicator.title": "Adaptive Sneak Settings",
+  "screen.adaptive_sneak.indicator.help": "Hover over the indicator icon for controls.",
+  "screen.adaptive_sneak.indicator.visibility_help": "Middle Click: Show / Hide",
+  "screen.adaptive_sneak.indicator.shown": "Shown",
+  "screen.adaptive_sneak.indicator.hidden": "Hidden",
+  "screen.adaptive_sneak.mode.single": "Single tap",
+  "screen.adaptive_sneak.mode.double": "Double tap",
+  "screen.adaptive_sneak.hold_threshold": "Hold threshold: 0-10000 ms (0 = hold only)",
+  "screen.adaptive_sneak.shared_settings": "Keyboard and controller share these settings.",
+  "screen.adaptive_sneak.indicator.label": "HUD indicator",
+  "screen.adaptive_sneak.mode.label": "Toggle sneak",
+  "screen.adaptive_sneak.hold_threshold.label": "Hold threshold (ms)",
+  "screen.adaptive_sneak.indicator.drag_control": "Click & Drag: Move the indicator",
+  "screen.adaptive_sneak.indicator.reset_control": "Right Click: Move it back to the default position",
+  "screen.adaptive_sneak.double_tap.label": "Double-tap speed (ms)",
+  "screen.adaptive_sneak.double_tap.help": "Time allowed between releasing the first tap and pressing again (1-10000 ms). Higher values give you more time. Only used in Double tap mode."
 }

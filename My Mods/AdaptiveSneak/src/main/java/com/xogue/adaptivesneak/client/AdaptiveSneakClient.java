@@ -7,6 +7,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import com.xogue.adaptivesneak.SneakIndicator;
 import com.xogue.adaptivesneak.config.AdaptiveSneakConfig;
 import com.xogue.adaptivesneak.config.SneakIndicatorConfigScreen;
+import com.xogue.adaptivesneak.input.AdaptiveSneakInput;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -33,6 +34,7 @@ public final class AdaptiveSneakClient implements ClientModInitializer {
                 KeyMapping.Category.MISC));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            AdaptiveSneakInput.tick(client);
             while (configureIndicator.consumeClick()) {
                 client.setScreenAndShow(new SneakIndicatorConfigScreen());
             }

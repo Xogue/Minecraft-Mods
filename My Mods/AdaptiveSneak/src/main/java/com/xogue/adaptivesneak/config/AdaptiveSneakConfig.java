@@ -21,6 +21,9 @@ public final class AdaptiveSneakConfig {
     // CONSTANTS
     private static final boolean DOUBLE_PRESS_REQUIRED = false;
     private static final long DEFAULT_HOLD_THRESHOLD_MS = 150;
+    private static final long DEFAULT_DOUBLE_TAP_WINDOW_MS = 250;
+    public static final long MAX_DOUBLE_TAP_WINDOW_MS = 10_000;
+    public static final long MAX_HOLD_THRESHOLD_MS = 10_000;
     private static final boolean DEFAULT_SHOW_INDICATOR = true;
     private static final float DEFAULT_INDICATOR_X = 0.04F;
     private static final float DEFAULT_INDICATOR_Y = 0.72F;
@@ -33,6 +36,7 @@ public final class AdaptiveSneakConfig {
     // CONFIG VALUES
     private static boolean doublePressRequired = DOUBLE_PRESS_REQUIRED;
     private static long holdThresholdMs = DEFAULT_HOLD_THRESHOLD_MS;
+    private static long doubleTapWindowMs = DEFAULT_DOUBLE_TAP_WINDOW_MS;
     private static boolean showIndicator = DEFAULT_SHOW_INDICATOR;
     private static float indicatorX = DEFAULT_INDICATOR_X;
     private static float indicatorY = DEFAULT_INDICATOR_Y;
@@ -48,7 +52,7 @@ public final class AdaptiveSneakConfig {
 
         try (Reader reader = Files.newBufferedReader(CONFIG_PATH)) {
             Values values = GSON.fromJson(reader, Values.class);
-            if (values == null || values.holdThresholdMs < 0) {
+            if (values == null) {
                 AdaptiveSneakClient.LOGGER.warn(
                         "Invalid holdThresholdMs in {}; using the default of {} ms",
                         CONFIG_PATH, DEFAULT_HOLD_THRESHOLD_MS);
@@ -56,8 +60,11 @@ public final class AdaptiveSneakConfig {
                 return;
             }
 
+            doubleTapWindowMs = values.doubleTapWindowMs >= 1 && values.doubleTapWindowMs <= MAX_DOUBLE_TAP_WINDOW_MS
+                    ? values.doubleTapWindowMs : DEFAULT_DOUBLE_TAP_WINDOW_MS;
             doublePressRequired = values.doublePressRequired;
-            holdThresholdMs = values.holdThresholdMs;
+            holdThresholdMs = values.holdThresholdMs >= 0 && values.holdThresholdMs <= MAX_HOLD_THRESHOLD_MS
+                    ? values.holdThresholdMs : DEFAULT_HOLD_THRESHOLD_MS;
             showIndicator = values.showIndicator;
             indicatorX = clampPosition(values.indicatorX, DEFAULT_INDICATOR_X);
             indicatorY = clampPosition(values.indicatorY, DEFAULT_INDICATOR_Y);
@@ -76,6 +83,7 @@ public final class AdaptiveSneakConfig {
                 GSON.toJson(new Values(
                         doublePressRequired,
                         holdThresholdMs,
+                        doubleTapWindowMs,
                         showIndicator,
                         indicatorX,
                         indicatorY), writer);
@@ -93,8 +101,34 @@ public final class AdaptiveSneakConfig {
     }
 
     // SETTERS
+    public static void setDoublePressRequired(boolean required) {
+        doublePressRequired = required;
+    }
+
+    public static void setHoldThresholdMillis(long milliseconds) {
+        if (milliseconds < 0 || milliseconds > MAX_HOLD_THRESHOLD_MS) {
+            throw new IllegalArgumentException("Hold threshold must be between 0 and 10000 ms");
+        }
+        holdThresholdMs = milliseconds;
+    }
+
+    public static void setDoubleTapWindowMillis(long milliseconds) {
+        if (milliseconds < 1 || milliseconds > MAX_DOUBLE_TAP_WINDOW_MS) {
+            throw new IllegalArgumentException("Double-tap window must be between 1 and 10000 ms");
+        }
+        doubleTapWindowMs = milliseconds;
+    }
+
+    public static long doubleTapWindowMillis() {
+        return doubleTapWindowMs;
+    }
+
     public static void setShowIndicator(boolean visible) {
         showIndicator = visible;
+    }
+
+    public static void resetIndicatorPosition() {
+        setIndicatorPosition(DEFAULT_INDICATOR_X, DEFAULT_INDICATOR_Y);
     }
 
     public static void setIndicatorPosition(float x, float y) {
@@ -114,7 +148,7 @@ public final class AdaptiveSneakConfig {
     public static boolean showIndicator() {
         return showIndicator;
     }
-    
+
     public static float indicatorX() {
         return indicatorX;
     }
@@ -127,6 +161,7 @@ public final class AdaptiveSneakConfig {
     private static final class Values {
         private boolean doublePressRequired = DOUBLE_PRESS_REQUIRED;
         private long holdThresholdMs = DEFAULT_HOLD_THRESHOLD_MS;
+        private long doubleTapWindowMs = DEFAULT_DOUBLE_TAP_WINDOW_MS;
         private boolean showIndicator = DEFAULT_SHOW_INDICATOR;
         private float indicatorX = DEFAULT_INDICATOR_X;
         private float indicatorY = DEFAULT_INDICATOR_Y;
@@ -137,11 +172,13 @@ public final class AdaptiveSneakConfig {
         private Values(
                 boolean doublePressRequired,
                 long holdThresholdMs,
+                long doubleTapWindowMs,
                 boolean showIndicator,
                 float indicatorX,
                 float indicatorY) {
             this.doublePressRequired = doublePressRequired;
             this.holdThresholdMs = holdThresholdMs;
+            this.doubleTapWindowMs = doubleTapWindowMs;
             this.showIndicator = showIndicator;
             this.indicatorX = indicatorX;
             this.indicatorY = indicatorY;
